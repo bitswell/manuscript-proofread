@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuscript Proof &amp; Review — Editor's Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Homemade+Apple&family=Shadows+Into+Light+Two&family=Special+Elite&family=Cormorant+Garamond:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+{{CUSTOM_CSS_LINK}}
+{{THEME_OVERRIDES}}
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x270E;</text></svg>">
+</head>
+<body>
+
+<!-- Accessibility: skip to main content -->
+<a class="skip-link" href="#mainContent">Skip to manuscript</a>
+
+<!-- ============================================================
+     TOP AUTH BAR  (dark desk-edge feel)
+     ============================================================ -->
+<header class="auth-bar" id="authBar">
+  <div class="auth-bar__brand">
+    <span class="auth-bar__quill">&#x270E;</span>
+    Editor's Desk
+  </div>
+
+  <!-- Summary stats — populated by JS once corrections.json loads -->
+  <div class="auth-bar__stats" id="summaryStats">
+    <span class="stats-item stats-item--total">
+      <span class="stats-num" id="statTotal">–</span>
+      <span class="stats-label">total</span>
+    </span>
+    <span class="stats-sep">|</span>
+    <span class="stats-item stats-item--approved">
+      <span class="stats-num" id="statApproved">0</span>
+      <span class="stats-label">approved</span>
+    </span>
+    <span class="stats-sep">|</span>
+    <span class="stats-item stats-item--rejected">
+      <span class="stats-num" id="statRejected">0</span>
+      <span class="stats-label">rejected</span>
+    </span>
+    <span class="stats-sep">|</span>
+    <span class="stats-item stats-item--pending">
+      <span class="stats-num" id="statPending">–</span>
+      <span class="stats-label">pending</span>
+    </span>
+  </div>
+
+  <!-- Auth controls — populated by JS -->
+  <div class="auth-bar__user" id="userInfo">
+    <!-- JS renders: avatar + name + sign-out  OR  sign-in button -->
+  </div>
+</header>
+
+<!-- ============================================================
+     MOBILE MENU TOGGLE
+     ============================================================ -->
+<button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle table of contents">&#9776;</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- ============================================================
+     SIDEBAR / TABLE OF CONTENTS
+     ============================================================ -->
+<nav class="sidebar" id="sidebar">
+  <!-- Silver chrome clip at top -->
+  <div class="clipboard-clip" aria-hidden="true">
+    <svg viewBox="0 0 160 54" width="160" height="54" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="clipChrome" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f4f4f4"/>
+          <stop offset="18%" stop-color="#e4e4e4"/>
+          <stop offset="52%" stop-color="#8a8a8a"/>
+          <stop offset="82%" stop-color="#c4c4c4"/>
+          <stop offset="100%" stop-color="#6c6c6c"/>
+        </linearGradient>
+      </defs>
+      <rect x="6" y="4" width="148" height="42" rx="5" ry="5" fill="url(#clipChrome)" stroke="#3a3a3a" stroke-width="0.8"/>
+      <rect x="18" y="12" width="124" height="10" rx="2" ry="2" fill="#2a2a2a" opacity="0.18"/>
+      <circle cx="22" cy="36" r="2.4" fill="#2a2a2a" opacity="0.5"/>
+      <circle cx="138" cy="36" r="2.4" fill="#2a2a2a" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <!-- Taped title card -->
+  <div class="clipboard-title-card">
+    <div class="tape tape-left" aria-hidden="true"></div>
+    <div class="tape tape-right" aria-hidden="true"></div>
+    <div class="clipboard-title-text">
+      {{PROJECT_TITLE}}<br>
+      <span class="clipboard-author">{{PROJECT_AUTHOR}}</span><br>
+      <span class="clipboard-draft">{{PROJECT_DRAFT_LABEL}}</span>
+    </div>
+  </div>
+
+  <div class="clipboard-stats">
+    <span class="clipboard-stat-num">{{TOTAL_CORRECTIONS}}</span>
+    <span class="clipboard-stat-label">marks to review</span>
+  </div>
+
+  <div class="toc">
+    <div class="toc-label">Chapters</div>
+    {{TOC}}
+  </div>
+
+  <div class="clipboard-footer">
+    <div class="reviewed-stamp">
+      <div class="reviewed-stamp-border">
+        <div class="reviewed-stamp-line1">REVIEWED BY</div>
+        <div class="reviewed-stamp-line2">_________________</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     MAIN CONTENT — scrollable manuscript
+     ============================================================ -->
+<main class="main" id="mainContent">
+
+  <!-- Chapters — injected by build_proofread.py -->
+  {{CHAPTERS}}
+
+  <div class="footer">
+    {{PROJECT_FOOTER}} &middot; {{TOTAL_CORRECTIONS}} corrections identified
+  </div>
+</main>
+
+<!-- ============================================================
+     REVIEW POPOVER  (anchored to clicked correction)
+     ============================================================ -->
+<!-- Post-it sticky note popover -->
+<div class="sticky-popover" id="reviewPopover" role="dialog" aria-modal="true" aria-label="Review correction" hidden>
+  <div class="sticky-adhesive" aria-hidden="true"></div>
+  <button class="sticky-close" id="popoverClose" aria-label="Close">&times;</button>
+
+  <div class="sticky-header">
+    <span class="sticky-header-label">CORRECTION</span>
+    <span class="sticky-header-id" id="popoverId"></span>
+  </div>
+
+  <div class="sticky-correction">
+    <div class="sticky-original-row">
+      <span class="sticky-original" id="popoverOriginal"></span>
+    </div>
+    <div class="sticky-corrected-row">
+      <span class="sticky-arrow">&rarr;</span>
+      <span class="sticky-corrected" id="popoverCorrected"></span>
+    </div>
+  </div>
+
+  <div class="sticky-divider" aria-hidden="true"></div>
+
+  <div class="sticky-comment" id="popoverComment"></div>
+
+  <!-- Reviewer status pills -->
+  <div class="sticky-reviewers" id="popoverReviewers"></div>
+
+  <!-- Handwritten action buttons -->
+  <div class="sticky-actions" id="popoverActions">
+    <button class="sticky-btn sticky-btn--approve" id="btnApprove" aria-label="Accept correction">accept &check;</button>
+    <button class="sticky-btn sticky-btn--reject"  id="btnReject" aria-label="Let the original stand">let it stand</button>
+    <button class="sticky-btn sticky-btn--comment" id="btnCommentToggle" aria-label="Defer decision">think on it&hellip;</button>
+  </div>
+
+  <!-- Comment thread -->
+  <div class="sticky-thread" id="popoverThread"></div>
+
+  <!-- Comment input (collapsed unless logged in + toggled) -->
+  <div class="sticky-input-row" id="popoverInputRow" hidden>
+    <textarea id="popoverTextarea" placeholder="add a note&#x2026;" rows="2"></textarea>
+    <button class="sticky-btn sticky-btn--send" id="btnSend">send &rarr;</button>
+  </div>
+</div>
+
+<!-- Click-away backdrop (invisible) -->
+<div class="popover-backdrop" id="popoverBackdrop" hidden></div>
+
+<!-- ============================================================
+     LOGIN MODAL
+     ============================================================ -->
+<div class="modal-overlay hidden" id="loginModal">
+  <div class="modal">
+    <h2>Sign In to Review</h2>
+
+    <!-- Device Flow tab (primary, shown when oauth config exists) -->
+    <div id="deviceFlowSection">
+      <p>Click below to sign in with your GitHub account. No token needed.</p>
+      <button class="btn-primary" id="btnStartDeviceFlow">Sign in with GitHub</button>
+
+      <!-- This section appears after clicking the button -->
+      <div id="deviceFlowPending" class="hidden">
+        <div class="device-flow-instructions">
+          <p>1. Go to <a href="https://github.com/login/device" target="_blank" rel="noopener">github.com/login/device</a></p>
+          <p>2. Enter this code:</p>
+          <div class="device-code" id="deviceCode">XXXX-XXXX</div>
+          <p class="device-flow-status" id="deviceFlowStatus">Waiting for authorization...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="modal-divider" id="authDivider">
+      <span>or use a token</span>
+    </div>
+
+    <!-- PAT fallback (collapsed by default when device flow is available) -->
+    <div id="patSection">
+      <details id="patDetails">
+        <summary>Sign in with Personal Access Token</summary>
+        <div class="pat-content">
+          <p>Enter a GitHub PAT with <strong>repo</strong> scope.</p>
+          <label for="tokenInput">Personal Access Token</label>
+          <input type="text" id="tokenInput" placeholder="ghp_..." autocomplete="off" spellcheck="false">
+          <button class="btn-primary" id="btnSubmitToken">Authenticate</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="modal-error" id="loginError"></div>
+    <button class="btn-secondary" id="btnSkipLogin">Continue as read-only</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOAST CONTAINER
+     ============================================================ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ============================================================
+     BACK TO TOP
+     ============================================================ -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&#8593;</button>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>window.PROOFREAD_CONFIG = {{GITHUB_CONFIG_JSON}};</script>
+<script src="runtime.js"></script>
+
+</body>
+</html>

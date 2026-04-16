@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "manuscript-proofread"
+version = "0.1.0"
+description = "Editorial-desk static site for reviewing manuscript corrections via GitHub PRs."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Bitswell" }]
+keywords = ["manuscript", "proofreading", "editor", "static-site"]
+dependencies = [
+  "click>=8.1",
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.urls]
+Homepage = "https://github.com/bitswell/manuscript-proofread"
+Repository = "https://github.com/bitswell/manuscript-proofread"
+
+[project.scripts]
+manuscript-proofread = "manuscript_proofread.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/manuscript_proofread"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/manuscript_proofread/assets" = "manuscript_proofread/assets"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,22 @@
+[project]
+title       = "The Lighthouse Letters"
+author      = "Anonymous Example"
+draft_label = "DRAFT 1"
+footer      = "Example proofread"
+
+[paths]
+chapters = "./chapters"
+output   = "./docs/proofread"
+
+[corrections]
+source = "json"
+path   = "./corrections.json"
+
+[github]
+owner  = "your-github-handle"
+repo   = "your-manuscript-repo"
+branch = "main"
+# Uncomment to enable Device Flow auth (requires deploying auth-proxy):
+# oauth_proxy = "https://manuscript-auth-proxy.your-account.workers.dev"
+# client_id   = "Iv1.xxxxxxxx"
+# pr_number   = 1

@@ -1,0 +1,28 @@
+{
+  "01-the-arrival.md": [
+    {
+      "original": "lightouse",
+      "corrected": "lighthouse",
+      "comment": "Missing character(s)"
+    },
+    {
+      "original": "wether",
+      "corrected": "whether",
+      "comment": "Missing character(s)"
+    }
+  ],
+  "02-the-letter.md": [
+    {
+      "original": "Margret",
+      "corrected": "Margaret",
+      "comment": "Name correction"
+    }
+  ],
+  "03-the-departure.md": [
+    {
+      "original": "thier",
+      "corrected": "their",
+      "comment": "Transposed letters"
+    }
+  ]
+}

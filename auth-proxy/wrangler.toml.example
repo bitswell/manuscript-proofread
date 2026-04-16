@@ -1,0 +1,7 @@
+name = "manuscript-auth-proxy"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# Copy this file to wrangler.toml, customize the name if you want a unique
+# *.workers.dev subdomain, then deploy with:
+#   npx wrangler deploy
